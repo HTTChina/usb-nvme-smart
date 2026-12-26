@@ -86,7 +86,7 @@ Temp Sensor 1:          306 K (33 C)
 Temp Sensor 2:          329 K (56 C)
 ```
 
-Notes on the sample: `Warning Temp / Critical Temp` are 0 because this drive leaves WCTEMP/CCTEMP unpopulated in Identify (normal for 960 EVO). `Error Log Entries` counts all historical error-log records; `Media/Data Integrity Errors` is 0, i.e. no media errors.
+Notes on the sample: `Warning Temp / Critical Temp` (Identify Controller bytes 266..269) may be 0 on drives that leave WCTEMP/CCTEMP unpopulated. `Error Log Entries` counts all historical error-log records; `Media/Data Integrity Errors` is 0, i.e. no media errors.
 
 ## Notes & limitations
 
@@ -197,7 +197,7 @@ Temp Sensor 1:          306 K (33 C)
 Temp Sensor 2:          329 K (56 C)
 ```
 
-样例说明：`Warning Temp / Critical Temp` 为 0 是这块盘 Identify 里 WCTEMP/CCTEMP 没填（960 EVO 的正常表现）；`Error Log Entries` 是历史错误日志总条数，`Media/Data Integrity Errors` 为 0 表示没有介质错误。
+样例说明：`Warning Temp / Critical Temp`（Identify 偏移 266..269）在未填该字段的盘上可能为 0；`Error Log Entries` 是历史错误日志总条数，`Media/Data Integrity Errors` 为 0 表示没有介质错误。
 
 ## 注意与限制
 

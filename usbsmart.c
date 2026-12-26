@@ -572,8 +572,9 @@ int main(int argc, char **argv)
         printf("Firmware Rev:     %s\n", fr);
         printf("VID:              0x%04x  SSVID: 0x%04x\n",
                idbuf[0] | (idbuf[1] << 8), idbuf[2] | (idbuf[3] << 8));
-        unsigned wct = idbuf[323] | (idbuf[324] << 8);
-        unsigned cct = idbuf[325] | (idbuf[326] << 8);
+        // NVMe Identify Controller: OACS @256, WCTEMP @266, CCTEMP @268
+        unsigned wct = idbuf[266] | (idbuf[267] << 8);
+        unsigned cct = idbuf[268] | (idbuf[269] << 8);
         printf("Warning Temp:      %u K (%.0f C)  Critical Temp: %u K (%.0f C)\n",
                wct, wct ? (double)wct - 273.15 : 0.0, cct, cct ? (double)cct - 273.15 : 0.0);
         printf("MDTS:              %u (max %u x 4096 bytes)\n",
