@@ -1,0 +1,4 @@
+usbsmart
+usbdiag
+*.o
+.DS_Store
